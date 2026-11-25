@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 # 1. A játéklogika külön könyvtárként (hogy a main és a tesztek is linkelhessenek rá)
 add_library(BattleshipCore
     src/Board.cpp
+    src/Ship.cpp
 )
 target_include_directories(BattleshipCore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
