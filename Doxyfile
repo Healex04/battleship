@@ -1,0 +1,9 @@
+PROJECT_NAME           = "Battleship"
+PROJECT_BRIEF          = "Console Battleship game in modern C++ with Design Patterns, CMake, and GoogleTest"
+OUTPUT_DIRECTORY       = docs
+INPUT                  = include src README.md
+USE_MDFILE_AS_MAINPAGE = README.md
+RECURSIVE              = YES
+EXTRACT_ALL            = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO

@@ -35,3 +35,19 @@ target_link_libraries(battleship_tests PRIVATE BattleshipCore GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(battleship_tests)
+
+# 5. Optional Doxygen documentation target
+option(BUILD_DOC "Build API documentation with Doxygen" OFF)
+if(BUILD_DOC)
+    find_package(Doxygen)
+    if(DOXYGEN_FOUND)
+        add_custom_target(doc
+            COMMAND ${DOXYGEN_EXECUTABLE} ${PROJECT_SOURCE_DIR}/Doxyfile
+            WORKING_DIRECTORY ${PROJECT_SOURCE_DIR}
+            COMMENT "Generating API documentation with Doxygen"
+            VERBATIM
+        )
+    else()
+        message(WARNING "Doxygen was not found; 'doc' target will not be available.")
+    endif()
+endif()
