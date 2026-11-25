@@ -9,6 +9,7 @@ add_library(BattleshipCore
     src/Board.cpp
     src/Ship.cpp
     src/ConsoleView.cpp
+    src/AIStrategy.cpp
 )
 target_include_directories(BattleshipCore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
@@ -27,7 +28,7 @@ FetchContent_MakeAvailable(googletest)
 # 4. Automatikus tesztek (CTest) bekapcsolása
 enable_testing()
 
-add_executable(battleship_tests tests/test_board.cpp)
+add_executable(battleship_tests tests/test_board.cpp tests/test_ai.cpp)
 target_link_libraries(battleship_tests PRIVATE BattleshipCore GTest::gtest_main)
 
 include(GoogleTest)

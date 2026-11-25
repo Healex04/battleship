@@ -13,7 +13,18 @@ enum class CellState {
 };
 
 /**
- * @brief Manages the 2D game grid and enforces ship placement rules.
+ * @brief Outcome of firing a shot at a board coordinate.
+ */
+enum class ShotResult {
+    Invalid,     ///< Coordinates are outside the board
+    AlreadyShot, ///< Cell was already targeted earlier
+    Miss,        ///< Shot landed in empty water
+    Hit,         ///< Shot hit a ship, but it is still afloat
+    Sunk         ///< Shot hit and sank a ship
+};
+
+/**
+ * @brief Manages the 2D game grid, ship placement rules, and combat resolution.
  */
 class Board {
 public:
@@ -55,10 +66,33 @@ public:
      */
     bool placeShip(const Ship& ship, int row, int col, Orientation orientation);
 
+    /**
+     * @brief Randomly deploys an entire fleet onto the board using a deterministic seed.
+     * @param fleet List of ships to place.
+     * @param seed Random number generator seed.
+     * @return true if all ships were successfully placed, false otherwise.
+     */
+    bool placeFleetRandomly(const std::vector<Ship>& fleet, unsigned int seed);
+
+    /**
+     * @brief Fires a shot at the specified cell and updates board and ship state.
+     * @param row Target row index.
+     * @param col Target column index.
+     * @return Result of the shot (Miss, Hit, Sunk, AlreadyShot, or Invalid).
+     */
+    ShotResult shoot(int row, int col);
+
+    /**
+     * @brief Checks whether every deployed ship on the board has been sunk.
+     * @return true if all ships are sunk, false otherwise.
+     */
+    bool allShipsSunk() const;
+
 private:
     bool isInside(int row, int col) const;
 
     int size_;
     std::vector<std::vector<CellState>> grid_;
+    std::vector<std::vector<int>> shipIndexGrid_;
     std::vector<Ship> ships_;
 };
