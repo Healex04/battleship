@@ -8,6 +8,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_library(BattleshipCore
     src/Board.cpp
     src/Ship.cpp
+    src/ConsoleView.cpp
 )
 target_include_directories(BattleshipCore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 

@@ -3,33 +3,33 @@
 #include <vector>
 
 /**
- * @brief A hajó elhelyezésének iránya a táblán.
+ * @brief Orientation of a ship on the game board.
  */
 enum class Orientation {
-    Horizontal, ///< Vízszintes (balról jobbra)
-    Vertical    ///< Függőleges (fentről lefelé)
+    Horizontal, ///< Placed left-to-right
+    Vertical    ///< Placed top-to-bottom
 };
 
 /**
- * @brief A szabványos torpedó hajótípusok.
+ * @brief Standard Battleship fleet types.
  */
 enum class ShipType {
-    Carrier,    ///< Repülőgép-hordozó (5 mező)
-    Battleship, ///< Csatahajó (4 mező)
-    Cruiser,    ///< Cirkáló (3 mező)
-    Submarine,  ///< Tengeralattjáró (3 mező)
-    Destroyer   ///< Romboló (2 mező)
+    Carrier,    ///< Aircraft Carrier (length 5)
+    Battleship, ///< Battleship (length 4)
+    Cruiser,    ///< Cruiser (length 3)
+    Submarine,  ///< Submarine (length 3)
+    Destroyer   ///< Destroyer (length 2)
 };
 
 /**
- * @brief Egyetlen hajót reprezentáló osztály.
+ * @brief Represents a single ship with a name, length, and hit counter.
  */
 class Ship {
 public:
     /**
-     * @brief Létrehoz egy hajót névvel és hosszal.
-     * @param name A hajó neve.
-     * @param length A hajó hossza mezőkben.
+     * @brief Constructs a new Ship object.
+     * @param name Display name of the ship.
+     * @param length Number of grid cells occupied by the ship.
      */
     Ship(std::string name, int length);
 
@@ -45,20 +45,20 @@ private:
 };
 
 /**
- * @brief Factory osztály a hajók és a teljes flotta legyártásához.
+ * @brief Factory class responsible for instantiating ships and standard fleets.
  */
 class ShipFactory {
 public:
     /**
-     * @brief Létrehoz egy adott típusú hajót.
-     * @param type A kívánt hajótípus.
-     * @return A legyártott Ship példány.
+     * @brief Creates a single ship of the specified type.
+     * @param type The type of ship to create.
+     * @return A configured Ship instance.
      */
     static Ship createShip(ShipType type);
 
     /**
-     * @brief Létrehozza a szabványos 5 hajóból álló flottát.
-     * @return A hajók listája.
+     * @brief Creates the standard 5-ship Battleship fleet.
+     * @return Vector containing all five standard ships.
      */
     static std::vector<Ship> createStandardFleet();
 };

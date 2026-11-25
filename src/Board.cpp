@@ -25,12 +25,12 @@ bool Board::canPlaceShip(const Ship& ship, int row, int col, Orientation orienta
         int r = (orientation == Orientation::Vertical) ? row + i : row;
         int c = (orientation == Orientation::Horizontal) ? col + i : col;
 
-        // 1. Pályán belül van-e?
+        // 1. Check board boundaries
         if (!isInside(r, c)) {
             return false;
         }
 
-        // 2. A 3x3-as környezetében (átlósan is) van-e már másik hajó?
+        // 2. Check 3x3 neighborhood (including diagonals) for adjacent ships
         for (int dr = -1; dr <= 1; ++dr) {
             for (int dc = -1; dc <= 1; ++dc) {
                 int nr = r + dr;
