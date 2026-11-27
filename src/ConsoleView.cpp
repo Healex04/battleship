@@ -17,7 +17,7 @@ void ConsoleView::renderBoards(const Board& playerBoard,
     int size = playerBoard.getSize();
 
     out << "\n      PLAYER BOARD                    ENEMY BOARD\n";
-    out << "   1 2 3 4 5 6 7 8 9 10            1 2 3 4 5 6 7 8 9 10\n";
+    out << "   1 2 3 4 5 6 7 8 9 10           1 2 3 4 5 6 7 8 9 10\n";
 
     for (int r = 0; r < size; ++r) {
         char rowLabel = static_cast<char>('A' + r);
