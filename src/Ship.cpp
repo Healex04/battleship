@@ -4,7 +4,7 @@
 Ship::Ship(std::string name, int length)
     : name_(std::move(name)), length_(length) {}
 
-std::string Ship::getName() const { return name_; }
+const std::string& Ship::getName() const { return name_; }
 int Ship::getLength() const { return length_; }
 void Ship::hit() { hits_++; }
 bool Ship::isSunk() const { return hits_ >= length_; }

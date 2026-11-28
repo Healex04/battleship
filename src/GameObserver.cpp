@@ -58,7 +58,7 @@ double StatsTracker::getBotAccuracy() const {
     return (botShots_ == 0) ? 0.0 : (100.0 * botHits_ / botShots_);
 }
 
-std::string StatsTracker::getWinner() const { return winner_; }
+const std::string& StatsTracker::getWinner() const { return winner_; }
 
 void StatsTracker::printSummary(std::ostream& out) const {
     out << "\n--- MATCH STATISTICS ---\n"

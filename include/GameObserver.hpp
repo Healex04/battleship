@@ -61,8 +61,8 @@ public:
     int getBotHits() const;
     double getBotAccuracy() const;
 
-    std::string getWinner() const;
-
+    const std::string& getWinner() const;
+    
     /**
      * @brief Prints a formatted summary of match statistics.
      * @param out Output stream (defaults to std::cout).
