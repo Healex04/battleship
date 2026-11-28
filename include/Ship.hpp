@@ -33,7 +33,7 @@ public:
      */
     Ship(std::string name, int length);
 
-    std::string getName() const;
+    const std::string& getName() const;
     int getLength() const;
     void hit();
     bool isSunk() const;

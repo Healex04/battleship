@@ -57,7 +57,7 @@ ShotResult Game::botTurn() {
 }
 
 bool Game::isGameOver() const { return gameOver_; }
-std::string Game::getWinner() const { return winner_; }
+const std::string& Game::getWinner() const { return winner_; }
 std::string Game::getAIName() const { return ai_ ? ai_->getName() : "None"; }
 
 Board& Game::getPlayerBoard() { return playerBoard_; }

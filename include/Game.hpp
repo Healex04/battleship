@@ -53,7 +53,7 @@ public:
     ShotResult botTurn();
 
     bool isGameOver() const;
-    std::string getWinner() const;
+    const std::string& getWinner() const;
     std::string getAIName() const;
 
     Board& getPlayerBoard();

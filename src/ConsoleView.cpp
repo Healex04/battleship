@@ -1,5 +1,6 @@
 #include "ConsoleView.hpp"
 #include <cctype>
+#include <algorithm>
 
 char ConsoleView::cellToChar(CellState state, bool hideShips) {
     switch (state) {
@@ -52,10 +53,10 @@ bool ConsoleView::parseCoordinate(const std::string& input, int& row, int& col) 
         return false;
     }
 
-    for (size_t i = 1; i < input.size(); ++i) {
-        if (!std::isdigit(static_cast<unsigned char>(input[i]))) {
-            return false;
-        }
+    if (std::any_of(input.begin() + 1, input.end(), [](char ch) {
+            return !std::isdigit(static_cast<unsigned char>(ch));
+        })) {
+        return false;
     }
 
     int colNum = std::stoi(input.substr(1));
