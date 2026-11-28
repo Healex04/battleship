@@ -4,7 +4,7 @@ project(Battleship VERSION 1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# 1. A játéklogika külön könyvtárként (hogy a main és a tesztek is linkelhessenek rá)
+# 1. Core game logic as a separate library (so both main and tests can link against it)
 add_library(BattleshipCore
     src/Board.cpp
     src/Ship.cpp
@@ -15,11 +15,11 @@ add_library(BattleshipCore
 )
 target_include_directories(BattleshipCore PUBLIC ${PROJECT_SOURCE_DIR}/include)
 
-# 2. A fő futtatható program
+# 2. Main executable
 add_executable(battleship src/main.cpp)
 target_link_libraries(battleship PRIVATE BattleshipCore)
 
-# 3. Third-party könyvtár (GoogleTest) automatikus letöltése
+# 3. Automatically download third-party library (GoogleTest)
 include(FetchContent)
 FetchContent_Declare(
     googletest
@@ -27,7 +27,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-# 4. Automatikus tesztek (CTest) bekapcsolása
+# 4. Enable automated tests (CTest)
 enable_testing()
 
 add_executable(battleship_tests tests/test_board.cpp tests/test_ai.cpp tests/test_game.cpp)
