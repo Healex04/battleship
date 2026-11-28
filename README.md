@@ -63,3 +63,68 @@ cmake --build build --target doc
 ```
 
 Open `docs/html/index.html` in your browser to view the generated API documentation.
+
+
+## Usage Example
+
+```text
+========================================
+             BATTLESHIP
+========================================
+
+Select opponent difficulty:
+  1) Easy   - Random AI
+  2) Hard   - Hunt & Target AI
+Choice (1 or 2): 2
+
+How would you like to deploy your fleet?
+  1) Manual placement
+  2) Random placement
+Choice (1 or 2): 2
+>> Your fleet has been randomly deployed!
+
+Battle begins against Hunt & Target AI (Hard)!
+
+      PLAYER BOARD                    ENEMY BOARD
+   1 2 3 4 5 6 7 8 9 10           1 2 3 4 5 6 7 8 9 10
+A  . . . . . # # # # .         A  . . . . . . . . . . 
+B  . . . . . . . . . .         B  . . . . . . . . . . 
+C  . . . . . . . . . .         C  . . . . . . . . . . 
+D  . # # # . . # . . .         D  . . . . . . . . . . 
+E  . . . . . . # . . .         E  . . . . . . . . . . 
+F  . . . . # . # . . .         F  . . . . . . . . . . 
+G  . . . . # . . . . .         G  . . . . . . . . . . 
+H  . . . . # . . . . .         H  . . . . . . . . . . 
+I  . . . . # . . . . #         I  . . . . . . . . . . 
+J  . . . . # . . . . #         J  . . . . . . . . . . 
+
+Legend: [.] Water / Unknown   [#] Your ship   [X] Hit   [o] Miss
+
+Enter target coordinate to fire (e.g., B4): D3
+[LOG] Player fired at D3: MISS.
+[LOG] Bot fired at C10: MISS.
+
+      PLAYER BOARD                    ENEMY BOARD
+   1 2 3 4 5 6 7 8 9 10           1 2 3 4 5 6 7 8 9 10
+A  . . . . . # # # # .         A  . . . . . . . . . . 
+B  . . . . . . . . . .         B  . . . . . . . . . . 
+C  . . . . . . . . . o         C  . . . . . . . . . . 
+D  . # # # . . # . . .         D  . . o . . . . . . . 
+E  . . . . . . # . . .         E  . . . . . . . . . . 
+F  . . . . # . # . . .         F  . . . . . . . . . . 
+G  . . . . # . . . . .         G  . . . . . . . . . . 
+H  . . . . # . . . . .         H  . . . . . . . . . . 
+I  . . . . # . . . . #         I  . . . . . . . . . . 
+J  . . . . # . . . . #         J  . . . . . . . . . . 
+
+Legend: [.] Water / Unknown   [#] Your ship   [X] Hit   [o] Miss
+```
+
+## Code Quality & Analysis
+
+Static analysis and dynamic memory checking are integrated into the GitHub Actions CI pipeline and can also be run locally:
+
+```bash
+cppcheck --enable=warning,style,performance,portability --suppress=missingIncludeSystem --error-exitcode=1 -I include src/
+valgrind --leak-check=full --error-exitcode=1 ./build/battleship_tests
+```

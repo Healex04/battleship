@@ -1,5 +1,6 @@
 #include "Board.hpp"
 #include <random>
+#include <algorithm>
 
 Board::Board(int size)
     : size_(size),
@@ -110,10 +111,7 @@ bool Board::allShipsSunk() const {
     if (ships_.empty()) {
         return false;
     }
-    for (const auto& ship : ships_) {
-        if (!ship.isSunk()) {
-            return false;
-        }
-    }
-    return true;
+    return std::all_of(ships_.begin(), ships_.end(), [](const Ship& ship) {
+        return ship.isSunk();
+    });
 }
